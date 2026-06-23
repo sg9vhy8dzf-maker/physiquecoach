@@ -1,0 +1,212 @@
+{
+  "routeResults": [
+    {
+      "route": "/dashboard",
+      "status": 200,
+      "heading": "Welcome back, Marcus",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 0,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true,
+        "hasCalorieCards": true,
+        "hasProteinTarget": true,
+        "hasGoalDate": true,
+        "hasWarnings": true
+      }
+    },
+    {
+      "route": "/food",
+      "status": 200,
+      "heading": "Today’s meals",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 0,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true,
+        "hasRecentFoods": true,
+        "hasDuplicateMeal": true,
+        "hasEditDelete": true
+      }
+    },
+    {
+      "route": "/food/add",
+      "status": 200,
+      "heading": "Add food entry",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 1,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true,
+        "hasRecentFoodButtons": true
+      }
+    },
+    {
+      "route": "/progress",
+      "status": 200,
+      "heading": "Scale weight and physique",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 1,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true,
+        "hasComparisonSlider": true,
+        "hasWaistChange": true
+      }
+    },
+    {
+      "route": "/training",
+      "status": 200,
+      "heading": "Strength and hypertrophy work",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 1,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true
+      }
+    },
+    {
+      "route": "/cardio",
+      "status": 200,
+      "heading": "Conditioning and output",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 1,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true
+      }
+    },
+    {
+      "route": "/reports",
+      "status": 200,
+      "heading": "Trend reports",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 0,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true,
+        "hasChart": true
+      }
+    },
+    {
+      "route": "/weekly-check-in",
+      "status": 200,
+      "heading": "Weekly coaching review",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 0,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true
+      }
+    },
+    {
+      "route": "/settings",
+      "status": 200,
+      "heading": "Profile setup",
+      "navLabels": [
+        "Dashboard",
+        "Food",
+        "Progress",
+        "Training",
+        "Reports"
+      ],
+      "formCount": 1,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true,
+        "hasProfileForm": true
+      }
+    },
+    {
+      "route": "/sign-in",
+      "status": 200,
+      "heading": "Sign in",
+      "navLabels": [],
+      "formCount": 1,
+      "consoleErrors": [],
+      "requestFailures": [],
+      "checks": {
+        "hasBodyText": true,
+        "hasBottomNav": true
+      }
+    }
+  ],
+  "pwa": {
+    "initial": {
+      "manifestHref": "/manifest.webmanifest",
+      "serviceWorkerSupported": true,
+      "registrationCount": 1
+    },
+    "afterReload": {
+      "controller": true,
+      "registrationCount": 1
+    },
+    "offlineWorked": true
+  }
+}

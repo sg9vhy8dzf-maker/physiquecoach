@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --surface: 0 0% 100%;
+  --surface-foreground: 222 47% 11%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 214 95% 93%;
+  --secondary-foreground: 224 64% 33%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 210 40% 98%;
+  --muted: 215 32% 92%;
+  --muted-foreground: 215 16% 38%;
+  --success: 148 54% 38%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 52%;
+  --warning-foreground: 28 70% 12%;
+  --danger: 4 82% 58%;
+  --danger-foreground: 0 0% 100%;
+  --border: 214 32% 86%;
+  --input: 214 32% 90%;
+  --ring: 221 83% 53%;
+  --chart-1: 221 83% 53%;
+  --chart-2: 224 76% 48%;
+  --chart-3: 199 89% 48%;
+  --chart-4: 38 92% 52%;
+  --radius: 1rem;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply min-h-screen bg-background text-foreground antialiased;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background-image: radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 30%),
+    radial-gradient(circle at top right, rgba(30, 64, 175, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 1));
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.24);
+}
+
+.app-shell-safe {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+}

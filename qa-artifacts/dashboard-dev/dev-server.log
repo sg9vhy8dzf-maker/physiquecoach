@@ -1,0 +1,18 @@
+
+> ai-cut-coach@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+  ▲ Next.js 14.2.35
+  - Local:        http://127.0.0.1:3000
+  - Network:      http://127.0.0.1:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.1s
+ ✓ Compiled /src/middleware in 199ms (127 modules)
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 11s (775 modules)
+ GET /dashboard 200 in 11593ms
+ GET /dashboard 200 in 209ms
+ ○ Compiling /progress ...
+ GET /dashboard 200 in 4974ms
+[?25h

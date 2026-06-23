@@ -1,0 +1,15 @@
+{
+  "dashboard": {
+    "status": 200,
+    "heading": "Welcome back, Marcus",
+    "consoleErrors": [],
+    "requestFailures": [],
+    "checks": {
+      "loaded": true,
+      "hasDailyCheckIn": true,
+      "hasTrendWidgets": true
+    }
+  },
+  "compileHangDetected": false,
+  "devLog": "\n> ai-cut-coach@0.1.0 dev\n> next dev --hostname 127.0.0.1 --port 3000\n\n  ▲ Next.js 14.2.35\n  - Local:        http://127.0.0.1:3000\n  - Network:      http://127.0.0.1:3000\n\n ✓ Starting...\n ✓ Ready in 2.1s\n ✓ Compiled /src/middleware in 199ms (127 modules)\n ○ Compiling /dashboard ...\n ✓ Compiled /dashboard in 11s (775 modules)\n GET /dashboard 200 in 11593ms\n GET /dashboard 200 in 209ms\n ○ Compiling /progress ...\n GET /dashboard 200 in 4974ms\n"
+}

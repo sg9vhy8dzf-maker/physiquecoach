@@ -1,0 +1,156 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
+
+import { chromium, devices } from "playwright";
+
+const port = 3000;
+const baseUrl = `http://127.0.0.1:${port}`;
+const outputDir = path.resolve("qa-artifacts", "dashboard-dev");
+const serverLogPath = path.join(outputDir, "dev-server.log");
+const resultPath = path.join(outputDir, "dashboard-result.json");
+
+async function waitForServer(url, timeoutMs = 60_000) {
+  const start = Date.now();
+
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const response = await fetch(url, { redirect: "manual" });
+      if (response.status >= 200 && response.status < 500) {
+        return;
+      }
+    } catch {
+      await delay(750);
+      continue;
+    }
+
+    await delay(750);
+  }
+
+  throw new Error(`Dev server did not become ready at ${url} within ${timeoutMs}ms.`);
+}
+
+async function startServer() {
+  await fs.mkdir(outputDir, { recursive: true });
+  const logHandle = await fs.open(serverLogPath, "w");
+  const child = spawn("npm", ["run", "dev", "--", "--hostname", "127.0.0.1", "--port", String(port)], {
+    cwd: process.cwd(),
+    env: process.env,
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+
+  child.stdout.on("data", async (chunk) => {
+    await logHandle.appendFile(chunk);
+  });
+
+  child.stderr.on("data", async (chunk) => {
+    await logHandle.appendFile(chunk);
+  });
+
+  child.on("exit", async () => {
+    await logHandle.close();
+  });
+
+  await waitForServer(`${baseUrl}/dashboard`);
+  return child;
+}
+
+async function stopServer(child) {
+  if (!child || child.killed) {
+    return;
+  }
+
+  child.kill("SIGTERM");
+
+  await new Promise((resolve) => {
+    child.once("exit", resolve);
+    setTimeout(() => {
+      if (!child.killed) {
+        child.kill("SIGKILL");
+      }
+      resolve(undefined);
+    }, 5_000);
+  });
+}
+
+async function inspectDashboard() {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    ...devices["iPhone 13"]
+  });
+  const page = await context.newPage();
+  const consoleErrors = [];
+  const requestFailures = [];
+
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+    }
+  });
+
+  page.on("requestfailed", (request) => {
+    requestFailures.push(
+      `${request.method()} ${request.url()} :: ${request.failure()?.errorText ?? "Unknown failure"}`
+    );
+  });
+
+  const response = await page.goto(`${baseUrl}/dashboard`, {
+    waitUntil: "domcontentloaded",
+    timeout: 20_000
+  });
+
+  await page.waitForSelector("body");
+  await page.waitForTimeout(1500);
+  await page.screenshot({
+    path: path.join(outputDir, "dashboard.png"),
+    fullPage: true
+  });
+
+  const bodyText = await page.locator("body").innerText();
+  const heading = (await page.locator("h1").first().textContent())?.trim() ?? null;
+
+  await context.close();
+  await browser.close();
+
+  return {
+    status: response?.status() ?? null,
+    heading,
+    consoleErrors,
+    requestFailures,
+    checks: {
+      loaded: bodyText.includes("Welcome back"),
+      hasDailyCheckIn: bodyText.includes("Daily check-in"),
+      hasTrendWidgets:
+        bodyText.includes("Weight trend") &&
+        bodyText.includes("Protein trend") &&
+        bodyText.includes("Calorie trend") &&
+        bodyText.includes("Deficit trend")
+    }
+  };
+}
+
+async function main() {
+  let server;
+
+  try {
+    server = await startServer();
+    const dashboard = await inspectDashboard();
+    const devLog = await fs.readFile(serverLogPath, "utf8");
+    const result = {
+      dashboard,
+      compileHangDetected: devLog.includes("Compiling /dashboard ...") && !devLog.includes("Compiled /dashboard"),
+      devLog
+    };
+
+    await fs.writeFile(resultPath, JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(result, null, 2));
+  } finally {
+    await stopServer(server);
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
